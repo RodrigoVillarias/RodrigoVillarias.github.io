@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beechcraft Aircraft | Rodrigo Molina Villarías</title>
+<link rel="stylesheet" href="style.css">
+<script src="image-viewer.js" defer></script>
+<script src="language.js" defer></script></head>
+<body>
+<header class="wrap top"><a class="return-link" href="aerosim.html#project-KR6BdR">← AeroSim</a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#contact">Contact</a><button class="language-toggle" type="button" role="switch" aria-checked="false" aria-label="Español"><span aria-hidden="true">ENG</span><span class="language-track" aria-hidden="true"></span><span aria-hidden="true">ESP</span></button></nav></header>
+<main class="wrap section album project-detail">
+<p class="label">AeroSim · Real-time aircraft asset</p>
+<h1>Beechcraft Aircraft</h1>
+<p class="project-intro">As part of AeroSim, I modeled this high-poly Beechcraft as a hero aircraft. Its main role was to serve as another aircraft in simulated encounters, where we tested whether our eVTOL could detect and avoid it.</p>
+<div class="fantasy-well-gallery"><a class="render-link" href="media/beechcraft/capture18.webp"><img src="media/beechcraft/capture18.webp" alt="Front three-quarter view of the Beechcraft on the runway" width="1920" height="1080" fetchpriority="high"></a></div>
+<section class="project-gallery">
+<h2>How it was built</h2>
+<p>I modeled the Beechcraft in Maya and Blender using real aircraft as references, adapting individual parts to fit the needs of the project. I created the textures in Substance 3D Painter. I chose a high-poly model to achieve as much visual realism as possible and, above all, to test Nanite in Unreal Engine 5 and assess how NVIDIA Omniverse handled detailed geometry.</p>
+<p>I prepared the aircraft with animations for the propeller and wheels. I also worked on the script that converted FBX assets to USD and applied semantic tags for sensor-based perception. The gallery includes cockpit views from the Omniverse USD Composer editor and a packaged Unreal Engine 5 build.</p>
+</section>
+<section class="project-gallery"><h2>Aircraft renders</h2><div class="fantasy-well-gallery fantasy-well-details">
+<a class="render-link" href="media/beechcraft/capture19.webp"><img src="media/beechcraft/capture19.webp" alt="Side view of the Beechcraft on the ground" width="1920" height="1080" loading="lazy"></a>
+<a class="render-link" href="media/beechcraft/capture21.webp"><img src="media/beechcraft/capture21.webp" alt="Beechcraft banking above a wooded hillside" width="1920" height="1080" loading="lazy"></a>
+<a class="render-link" href="media/beechcraft/capture22.webp"><img src="media/beechcraft/capture22.webp" alt="Beechcraft lifting off above a runway" width="1920" height="1080" loading="lazy"></a>
+</div></section>
+<section class="project-gallery"><h2>Modeling and wireframes</h2><div class="fantasy-well-gallery fantasy-well-details">
+<a class="render-link" href="media/beechcraft/1.webp"><img src="media/beechcraft/1.webp" alt="Front three-quarter wireframe of the aircraft" width="1920" height="1080" loading="lazy"></a>
+<a class="render-link" href="media/beechcraft/2.webp"><img src="media/beechcraft/2.webp" alt="Side wireframe showing the fuselage and tail" width="1920" height="1080" loading="lazy"></a>
+<a class="render-link" href="media/beechcraft/3.webp"><img src="media/beechcraft/3.webp" alt="Top wireframe showing the wing and tail layout" width="1920" height="1080" loading="lazy"></a>
+<a class="render-link" href="media/beechcraft/4.webp"><img src="media/beechcraft/4.webp" alt="Underside wireframe showing the wings and fuselage" width="1920" height="1080" loading="lazy"></a>
+<a class="render-link" href="media/beechcraft/5.webp"><img src="media/beechcraft/5.webp" alt="Close-up wireframe of the cockpit canopy" width="1920" height="1080" loading="lazy"></a>
+</div></section>
+<section class="project-gallery"><h2>Simulator integration</h2><div class="fantasy-well-gallery fantasy-well-details">
+<a class="render-link" href="media/beechcraft/pilot-control-windows-omniverse-editor.webp"><img src="media/beechcraft/pilot-control-windows-omniverse-editor.webp" alt="Cockpit view during a pilot-control test in Omniverse" width="1920" height="1195" loading="lazy"></a>
+<a class="render-link" href="media/beechcraft/first-flight-windows-unreal-packaged-binary.webp"><img src="media/beechcraft/first-flight-windows-unreal-packaged-binary.webp" alt="Cockpit view during a flight test in a packaged Unreal build" width="1920" height="1221" loading="lazy"></a>
+</div></section>
+</main>
+<footer class="wrap"><a href="aerosim.html#project-KR6BdR">← AeroSim</a><a href="https://www.artstation.com/artwork/KR6BdR">View on ArtStation ↗</a></footer>
+<dialog class="image-viewer" aria-label="Full-size render">
+<form method="dialog"><button aria-label="Close image">×</button></form>
+<img alt="">
+</dialog>
+</body>
+</html>
