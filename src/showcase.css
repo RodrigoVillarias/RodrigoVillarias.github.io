@@ -96,7 +96,7 @@ html[lang=en] #root #locale b:first-child,html[lang=es] #root #locale b:last-chi
 }
 @media(prefers-reduced-motion:reduce){.deck .pane {transition:none}}
 #root #locale { background:none; border:0; box-shadow:none; backdrop-filter:none; border-radius:0 }
- .home-loader { position:fixed; inset:0; z-index:2000; display:grid; place-items:center; background:#fafafa; font-size:.65625rem; line-height:1.05; letter-spacing:.015em }
+ .home-loader { position:fixed; left:50%; bottom: max(16px,env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:2000; pointer-events:none; font-size:.65625rem; line-height:1.05; letter-spacing:.015em }
  .home-loader.complete span { animation:loader-fade .5s ease-in-out .25s forwards }
  .home-loader.complete { animation:loader-fade .5s ease-in-out .75s forwards }
  @keyframes loader-fade { to { opacity:0 } }

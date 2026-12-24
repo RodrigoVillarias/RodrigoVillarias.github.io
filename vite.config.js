@@ -30,9 +30,12 @@ export default defineConfig({
       // Let Vite version CSS instead of caching the legacy ?v= URL indefinitely.
       html = html.replace(/href="style\.css\?v=[^"]+"/g, 'href="style.css"');
       if (!html.includes('class="showcase"')) return renderPage(html,projectRoutes.has(ctx.path.slice(1)));
+      const about = html.match(/<section\b[^>]*\bid="about"[^>]*>[\s\S]*?<\/section>/)?.[0];
+      if (!about) this.error('Missing source About section');
       const fallback = `<main id="static-portfolio" class="wrap section">
         <h1>Rodrigo Molina Villarías</h1><p>Technical / Environment Artist</p>
-        <nav><a href="/home/">Home</a> · <a href="/projects/">Projects</a> · <a href="/about/">About</a></nav>
+        <nav><a href="/home/">Home</a> · <a href="/projects/">Projects</a> · <a href="/about/#about">About</a> · <a href="/about/#contact">Contact</a></nav>
+        ${about}
         <section id="work"><h2>Selected work</h2>
           <a href="https://www.artstation.com/rodrigovillarias">View portfolio on ArtStation ↗</a>
           <ul><li><a href="/carla/ue5/">CARLA Environments · UE5</a></li>
@@ -50,6 +53,9 @@ export default defineConfig({
       const home = bundle['index.html'];
       if (!home) this.error('Missing portfolio entry: index.html');
       if (!String(home.source).includes('href="/carla/ue5/"')) this.error('Missing static project navigation');
+      for (const marker of ['id="about"','id="contact"','<h2>About me</h2>','LinkedIn']) {
+        if (!String(home.source).includes(marker)) this.error(`Missing static About or Contact content: ${marker}`);
+      }
       for(const [file,url] of projectRoutes) {
         if(!bundle[file]) this.error(`Missing project: ${file}`);
         this.emitFile({type:'asset',fileName:url.slice(1)+'/index.html',source:bundle[file].source});
