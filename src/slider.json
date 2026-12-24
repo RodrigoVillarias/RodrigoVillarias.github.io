@@ -1,0 +1,17 @@
+[
+  {"title":"CARLA UE5","path":"/carla/ue5","albums":["carla-environments","carla-vehicles"],
+   "slides":["modular-buildings","environment-assets","mercedes-sprinter","delivery-truck","ambulance","six-wheel-truck","modular-traffic-lights","phormium-bush","environment-materials"],
+   "galleries":{"modular-buildings":["commercial-facades","buildings-under-construction","modern-apartment-block","residential-facades"],
+                "environment-assets":["environment-bollards","environment-curbs","environment-fences","environment-guardrails","environment-scaffolding","environment-street-props","environment-streetlights"]},
+   "slugs":{"modular-traffic-lights":"modular-traffic_light-system","phormium-bush":"Photmium-bush"}},
+  {"title":"AeroSim","path":"/aerosim","albums":["aerosim"],
+   "slides":["beechcraft","hero-evtol","peregrine-falcon","heliport-vertiport"]},
+  {"title":"SpaceSim","path":"/spacesim","albums":["space-simulation"],
+   "slides":["hero-satellite","supporting-satellite","background-spacecraft","celestial-bodies","modular-satellite"]},
+  {"title":"Stylized Art","path":"/stylized","albums":["stylized"],
+   "slides":["coruscant-street","super-nintendo","aku-aku","oathblade","spooky-pumpkin","chain-chomp","ahsoka-tano","fantasy-well","edward-kenway-hidden-blade","sally-the-ghost","cartoon-seedot"]},
+  {"title":"Lunar Autonomy Challenge","path":"/lunar","albums":["lunar-autonomy"],"slides":["lunar-autonomy"]},
+  {"title":"DARPA","path":"/darpa","albums":["darpa-ue4"],"slides":["darpa-ue4"]},
+  {"title":"CARLA UE4","path":"/carla/ue4","albums":["carla-ue4"],
+   "slides":["spear-project","alos-disil","carla-ue4-buildings","oasis-race","carla-ue4-assets"]}
+]

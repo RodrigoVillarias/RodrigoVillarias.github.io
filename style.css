@@ -1,3 +1,6 @@
+@import url('rail.css');
+@font-face{font-family:'Instrument Sans';src:url('./fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+html:root{--display:'Instrument Sans',Arial,sans-serif}
 :root{color-scheme:dark;--base:#101215;--line:#343940;--text:#f4f4f2;--muted:#b7bec4;--accent:#b9fa79}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:34px}body{margin:0;background:var(--base);color:var(--text);font:16px/1.6 var(--display)}
 a{color:inherit;text-decoration:none}a:hover{text-shadow:0 0 6px rgb(255 249 237 / 33%)}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
@@ -282,6 +285,8 @@ html:has(.image-viewer[open]){overflow:hidden}
   margin: 0;
   padding: 0;
 }
+.software-logos img:is(.software-unreal, .software-arnold) { filter: brightness(0); }
+
 .software-logos img {
   display: block;
   width: clamp(32px, 4vw, 48px);
@@ -335,3 +340,21 @@ html:has(.image-viewer[open]){overflow:hidden}
 }
 .art-link span { color: var(--accent); font-size: 16px; font-weight: 650; }
 .art-link:hover span, .art-link:focus-visible span { text-decoration: underline; }
+
+@media screen {
+  html:root { color-scheme:light; --base:#fafafa; --paper:#f2f2f2; --line:#d3d3d3; --text:#000; --muted:#000; --accent:#000; background:var(--base) }
+  body, body :where(a,span,p,h1,h2,h3,h4,h5,h6,div,section,nav,header,footer,button,output,b,strong,li,small,figcaption,time,dt,dd) { color:#000 !important; font-weight:600 !important }
+  #root .showcase { background:var(--base) }
+  #root .showcase .frame { opacity:1; background:var(--paper) }
+  #root .frame:not(.current) img { opacity:.64 }
+  #root .frame strong, #root .repo { background:rgb(250 250 250 / 88%); border-color:#0002 }
+  #root .frame:has(.repo) strong { max-width:calc(92% - 54px) }
+  #root nav.mast { grid-template-columns:repeat(4,minmax(0,125px)) }
+  #root .mast > :is(a,button) { width:100%; min-width:0; box-sizing:border-box }
+  #root #locale[aria-checked=false] b:first-child, #root #locale[aria-checked=true] b:last-child { text-decoration:underline; text-underline-offset:3px }
+  #root .mast a[aria-current] { border-color:#999 }
+  .art-link::before { background:linear-gradient(90deg,#fafafaf5,#fafafaaa 60%,#fafafa30) }
+  body .image-viewer, body .image-viewer button { background:var(--base) }
+  body .language-track { border-color:#444 }
+  body .language-track::before { background:#000 }
+}

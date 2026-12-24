@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-refactor", "private": true, "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {"dev":"vite", "build":"vite build", "preview":"vite preview"},
+  "dependencies": {"react":"^19.2.0", "react-dom":"^19.2.0", "html-react-parser":"^5.2.0"},
+  "devDependencies": {"vite":"^7.3.0"}
+}
