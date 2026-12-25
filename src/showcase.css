@@ -165,3 +165,19 @@ html:lang(es) .album-summary [lang=en],html:lang(en) .album-summary [lang=es] { 
   #work > .grid > article > .copy { grid-template-columns:minmax(0,1fr) }
   #work .copy > .project-links { grid-area:4 / 1 }
 }
+@media (max-width:620px) and (orientation:portrait) {
+  #root .showcase { display:grid; align-items:stretch; grid-template: auto auto minmax(0,1fr) auto / minmax(0,1fr); gap:8px; padding-bottom:max(10px,env(safe-area-inset-bottom)); box-sizing:border-box }
+  #root .showcase nav.mast { grid-area:1/1; margin:0 }
+  #root .showcase .mast :is(a,#locale) { height:40px; min-height:40px }
+  #root .showcase .signature { grid-area:2/1; margin:0 12px }
+  #root .showcase .signature h1 { font-size:clamp(17px,5vw,21px) }
+  #root .showcase .signature p { font-size:12px }
+  #root .showcase .intro-note { width:auto; margin-top:6px }
+  #root .showcase .deck { grid-area:3/1; position:relative; inset:auto; align-self:stretch; min-height:0; container-type:size; --dx:15vw; --dy:7svh }
+  .showcase:not(.opening) .deck { mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent), linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); mask-composite:intersect }
+  .showcase .deck .pane { width:min(47vw,47cqh) }
+  #root .deck .pane.current:not(.cover) .sheet strong { background:#fafafa; padding:4px 7px; box-sizing:border-box; font-size:12px; line-height:1.2 }
+  #root .showcase .category-filters { grid-area:4/1; position:static; justify-self:stretch; max-width:none; flex-flow:row nowrap; justify-content:flex-start; overflow:auto hidden; padding:0 10px; gap:5px; scrollbar-width:none; touch-action:pan-x pinch-zoom }
+  #root .showcase .category-filters button { min-height:40px; padding:0 12px }
+  .showcase .home-loader { bottom:calc(44px + max(10px,env(safe-area-inset-bottom))) }
+}
