@@ -290,7 +290,9 @@ function Slider() {
       drag.time=e.timeStamp; glide(value);
     };
     el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{
-      if(!drag) return;
+      if(!drag || drag.id!==e.pointerId) return;
+      // Touch capture moves from the pressed link to the deck on the first drag.
+      if(e.type==='lostpointercapture' && e.target!==el) return;
       const inertia=moved && e.type==='pointerup' && e.timeStamp-drag.time<80 && !reduced.matches ? drag.speed*95 : 0;
       drag=null; el.classList.remove('dragging');
       glide(Math.round(target+Math.max(-2,Math.min(2,inertia))));
