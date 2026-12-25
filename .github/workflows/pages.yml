@@ -32,7 +32,7 @@ jobs:
           check_page() {
             timeout 45s google-chrome --headless --lang=en-US --virtual-time-budget=5000 --dump-dom "$base/$1" > "$RUNNER_TEMP/page.html"
             grep -q 'id="work"' "$RUNNER_TEMP/page.html"
-            grep -q 'class="grid"' "$RUNNER_TEMP/page.html"
+            grep -Eq '<div class="([^"[:space:]]+[[:space:]]+)*grid([[:space:]]+[^"[:space:]]+)*"' "$RUNNER_TEMP/page.html"
             if grep -q 'id="static-portfolio"' "$RUNNER_TEMP/page.html"; then exit 1; fi
           }
           check_page '#work'
