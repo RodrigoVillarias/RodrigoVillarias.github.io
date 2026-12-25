@@ -107,6 +107,20 @@ html[lang=en] #root #locale b:first-child,html[lang=es] #root #locale b:last-chi
  #root .deck .pane,#root .deck .sheet > a:first-child { cursor:pointer }
  #root .deck .pane.cover .sheet { transform:none }
  #root .pane:not(.cover) .sheet strong { font-size:13px; line-height:1.15; overflow-wrap:anywhere; max-width:var(--caption-width,100%) }
+@media (hover:none) and (max-width:620px), (hover:none) and (max-height:560px) {
+  .deck .pane:not(.cover) {
+    --reveal:clamp(0, min(1 + var(--i), 1 - var(--i)), 1);
+    --shift:min(16vw, 50vw - 50% - 12px - var(--i) * var(--dx));
+  }
+  .deck .pane:not(.cover) .sheet {
+    transform:translateX(calc(var(--reveal) * max(0px, var(--shift))));
+    transition:none;
+  }
+  .deck .pane.current:not(.cover) { z-index:200 !important }
+  #root .deck .pane.current:not(.cover) .sheet strong {
+    max-width:100%; opacity:1; text-wrap:balance;
+  }
+}
  #root .mast a:is(:hover,:active,:focus-visible,[aria-current]) { color:#000 !important; background:rgb(0 0 0 / 4%); border-color:rgb(0 0 0 / 15%); backdrop-filter:blur(24px) }
  #root .mast a[aria-current],#root.project-mast .mast a[aria-current] { background:rgb(0 0 0 / 6%); border-color:rgb(0 0 0 / 19%) }
  #root.project-mast { position:sticky; top:0; z-index:40; width:fit-content }
